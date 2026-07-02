@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA Web Solutions — Sites que vendem</title>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:    #0D0D0D;
+    --paper:  #F7F6F2;
+    --blue:   #1A4BFF;
+    --blue-d: #0F32CC;
+    --gray:   #6B6B6B;
+    --rule:   #E2E0D8;
+    --white:  #FFFFFF;
+    --accent: #C8FF00;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(247,246,242,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--ink); text-decoration: none;
+  }
+  .logo span { color: var(--blue); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    text-decoration: none; color: var(--gray);
+    font-size: .875rem; font-weight: 500; letter-spacing: .02em;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--blue); color: var(--white) !important;
+    padding: .5rem 1.25rem; border-radius: 2rem;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--blue-d) !important; color: var(--white) !important; }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: .25rem; }
+  .nav-toggle span {
+    display: block; width: 22px; height: 2px;
+    background: var(--ink); margin: 5px 0; transition: .3s;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100svh;
+    display: grid; place-items: center;
+    padding: 8rem 5vw 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: center;
+    max-width: 1160px; width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .75rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 1.5rem;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.03em; margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: normal; color: var(--blue); }
+  .hero-sub {
+    font-size: 1.1rem; line-height: 1.7; color: var(--gray);
+    margin-bottom: 2.5rem; max-width: 48ch;
+  }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue); color: var(--white);
+    padding: .85rem 2rem; border-radius: 2rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: .95rem;
+    text-decoration: none; transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--blue-d); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1.5px solid var(--ink); color: var(--ink);
+    padding: .85rem 2rem; border-radius: 2rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: .95rem;
+    text-decoration: none; transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--white); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--rule);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800; color: var(--ink);
+  }
+  .stat-label { font-size: .8rem; color: var(--gray); margin-top: .2rem; }
+
+  /* Browser mockup */
+  .hero-visual { position: relative; }
+  .browser {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.14);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  .browser-bar {
+    background: #F0EFEB; padding: .7rem 1rem;
+    display: flex; align-items: center; gap: .75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dots { display: flex; gap: .4rem; }
+  .dots span { width: 10px; height: 10px; border-radius: 50%; }
+  .dots span:nth-child(1) { background: #FF5F57; }
+  .dots span:nth-child(2) { background: #FEBC2E; }
+  .dots span:nth-child(3) { background: #28C840; }
+  .url-bar {
+    flex: 1; background: var(--white);
+    border-radius: 4px; padding: .3rem .8rem;
+    font-size: .75rem; color: var(--gray);
+    border: 1px solid var(--rule);
+  }
+  .browser-content { padding: 1.5rem; }
+  .mock-hero-bg {
+    background: linear-gradient(135deg, #1A4BFF 0%, #0D32CC 100%);
+    border-radius: 8px; padding: 2rem 1.5rem; margin-bottom: 1rem;
+    color: white;
+  }
+  .mock-logo-line { width: 80px; height: 8px; background: rgba(255,255,255,.4); border-radius: 4px; margin-bottom: 1.2rem; }
+  .mock-h { font-family: 'Syne',sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: .5rem; }
+  .mock-p { font-size: .72rem; opacity: .8; line-height: 1.5; margin-bottom: 1rem; }
+  .mock-btn { display: inline-block; background: var(--accent); color: var(--ink); border-radius: 1rem; padding: .35rem 1rem; font-size: .72rem; font-weight: 700; }
+  .mock-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; }
+  .mock-card { background: #F7F6F2; border-radius: 6px; padding: .8rem; }
+  .mock-card-line { height: 6px; background: #E2E0D8; border-radius: 3px; margin-bottom: .4rem; }
+  .mock-card-line.w60 { width: 60%; }
+  .mock-card-line.w40 { width: 40%; }
+  .float-badge {
+    position: absolute; bottom: -1rem; right: -1rem;
+    background: var(--accent); color: var(--ink);
+    border-radius: 12px; padding: .75rem 1.1rem;
+    font-weight: 700; font-size: .82rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    white-space: nowrap;
+  }
+  .float-badge small { display: block; font-weight: 400; font-size: .7rem; opacity: .7; }
+
+  .whatsapp-float {
+    position: fixed; right: 1.5rem; bottom: 1.5rem;
+    width: 68px; height: 68px; border-radius: 50%;
+    background: #25D366; display: grid; place-items: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,.18);
+    z-index: 200;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 22px 50px rgba(0,0,0,.24); }
+  .whatsapp-float svg {
+    width: 34px; height: 34px; fill: #fff;
+  }
+
+  /* ── SEÇÕES GENÉRICAS ── */
+  section { padding: 6rem 5vw; }
+  .container { max-width: 1160px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: .75rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 1rem;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.025em;
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--gray);
+    line-height: 1.7; max-width: 52ch;
+  }
+
+  /* ── SERVIÇOS ── */
+  #servicos { background: var(--ink); color: var(--white); }
+  #servicos h2 { color: var(--white); }
+  #servicos .section-eyebrow { color: var(--accent); }
+  #servicos .section-sub { color: rgba(255,255,255,.6); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    gap: 1.5px; margin-top: 4rem;
+    background: rgba(255,255,255,.08);
+    border: 1.5px solid rgba(255,255,255,.08);
+    border-radius: 16px; overflow: hidden;
+  }
+  .service-card {
+    background: var(--ink); padding: 2.5rem;
+    transition: background .2s;
+  }
+  .service-card:hover { background: #161616; }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(26,75,255,.2); display: grid; place-items: center;
+    font-size: 1.3rem; margin-bottom: 1.5rem;
+  }
+  .service-card h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.15rem;
+    font-weight: 700; color: var(--white); margin-bottom: .75rem;
+  }
+  .service-card p { font-size: .9rem; color: rgba(255,255,255,.55); line-height: 1.65; margin-bottom: 1.25rem; }
+  .service-price {
+    font-family: 'Syne', sans-serif; font-size: 1.5rem;
+    font-weight: 800; color: var(--accent);
+  }
+  .service-price small { font-size: .8rem; font-weight: 400; color: rgba(255,255,255,.4); font-family: 'Space Grotesk',sans-serif; }
+
+  /* ── PORTFÓLIO ── */
+  #portfolio { background: var(--paper); }
+  .portfolio-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 3.5rem; }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--white);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,.08); }
+  .project-thumb {
+    height: 200px; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .project-thumb::before {
+    content: ''; position: absolute; inset: 0;
+    background: inherit; filter: brightness(.6);
+    z-index: 0;
+  }
+  .project-thumb > * { position: relative; z-index: 1; }
+  .project-tag {
+    display: inline-block; background: rgba(255,255,255,.15);
+    backdrop-filter: blur(8px); color: white;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 1rem; padding: .25rem .75rem;
+    font-size: .72rem; font-weight: 600; letter-spacing: .05em;
+    margin-bottom: .5rem;
+  }
+  .project-thumb h3 { font-family: 'Syne',sans-serif; font-size: 1.3rem; font-weight: 800; color: white; }
+  .project-body { padding: 1.5rem; }
+  .project-body p { font-size: .875rem; color: var(--gray); line-height: 1.6; margin-bottom: 1.2rem; }
+  .project-meta { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .tech-tag {
+    font-size: .72rem; font-weight: 600; color: var(--blue);
+    background: rgba(26,75,255,.08); padding: .2rem .65rem;
+    border-radius: 1rem; letter-spacing: .03em;
+  }
+
+  /* thumbs */
+  .thumb-clinica { background: linear-gradient(135deg,#0D9488,#134E4A); }
+  .thumb-academia { background: linear-gradient(135deg,#7C3AED,#3B0764); }
+  .thumb-imobiliaria { background: linear-gradient(135deg,#D97706,#78350F); }
+  .thumb-restaurante { background: linear-gradient(135deg,#DC2626,#7F1D1D); }
+  .thumb-advocacia { background: linear-gradient(135deg,#1E40AF,#0F172A); }
+  .thumb-barbearia { background: linear-gradient(135deg,#374151,#111827); }
+
+  /* ── SOBRE ── */
+  #sobre { background: var(--white); }
+  .sobre-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 5rem; align-items: center;
+  }
+  .sobre-visual { position: relative; }
+  .avatar-bg {
+    width: 100%; aspect-ratio: 3/4;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1A4BFF 0%, #0D32CC 60%, #0a1f80 100%);
+    display: grid; place-items: center;
+    overflow: hidden; position: relative;
+  }
+  .avatar-initials {
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem; font-weight: 800;
+    color: rgba(255,255,255,.2); letter-spacing: -.05em;
+    user-select: none;
+  }
+  .sobre-badge {
+    position: absolute; bottom: -1rem; right: -1rem;
+    background: var(--white); border: 1px solid var(--rule);
+    border-radius: 12px; padding: 1rem 1.25rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,.1);
+  }
+  .sobre-badge-title { font-weight: 700; font-size: .9rem; margin-bottom: .15rem; }
+  .sobre-badge-sub { font-size: .78rem; color: var(--gray); }
+  .sobre-badge-dot { display: flex; align-items: center; gap: .4rem; margin-top: .5rem; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: pulse 2s infinite; }
+  .sobre-content h2 { margin-bottom: 1.5rem; }
+  .sobre-content p { font-size: 1rem; color: var(--gray); line-height: 1.75; margin-bottom: 1rem; }
+  .skills-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 2rem; }
+  .skill-pill {
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 1rem; padding: .35rem .9rem;
+    font-size: .8rem; font-weight: 600; color: var(--ink);
+  }
+  /* links das divs*/
+   .cta-container .btn-link {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all .3s ease;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.cta-container .btn-link:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, .3);
+}
+
+.cta-container .btn-link:active {
+    transform: translateY(0);
+}
+
+.cta-container .btn-link:focus {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+  /* ── CONTATO ── */
+  #contato { background: var(--ink); color: var(--white); }
+  #contato h2 { color: var(--white); }
+  #contato .section-eyebrow { color: var(--accent); }
+  .contato-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .contato-desc { font-size: 1.05rem; color: rgba(255,255,255,.6); line-height: 1.7; margin: 1.5rem 0 2.5rem; }
+  .contact-channels { display: flex; flex-direction: column; gap: 1rem; }
+  .channel {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem; border-radius: 10px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    text-decoration: none; color: var(--white);
+    transition: background .2s, border-color .2s;
+  }
+  .channel:hover { background: rgba(26,75,255,.2); border-color: var(--blue); }
+  .channel-icon { font-size: 1.3rem; width: 40px; text-align: center; }
+  .channel-label { font-size: .78rem; color: rgba(255,255,255,.45); margin-bottom: .1rem; }
+  .channel-value { font-weight: 600; font-size: .95rem; }
+
+  /* Form */
+  .contact-form { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 2.5rem; }
+  .contact-form h3 { font-family: 'Syne',sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label { display: block; font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.5); margin-bottom: .4rem; letter-spacing: .05em; text-transform: uppercase; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 8px; padding: .75rem 1rem;
+    color: var(--white); font-family: 'Space Grotesk',sans-serif;
+    font-size: .9rem; outline: none;
+    transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--blue); }
+  .form-group select option { background: #1a1a1a; }
+  .form-group textarea { min-height: 90px; resize: vertical; }
+  .btn-submit {
+    width: 100%; background: var(--blue); color: var(--white);
+    border: none; border-radius: 2rem; padding: 1rem;
+    font-family: 'Space Grotesk',sans-serif; font-weight: 700;
+    font-size: 1rem; cursor: pointer; transition: background .2s, transform .15s;
+    margin-top: .5rem;
+  }
+  .btn-submit:hover { background: var(--blue-d); transform: translateY(-2px); }
+
+  /* ── RODAPÉ ── */
+  footer {
+    background: #080808; color: rgba(255,255,255,.5);
+    padding: 3rem 5vw;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .footer-inner {
+    max-width: 1160px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo { font-family: 'Syne',sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--white); }
+  .footer-logo span { color: var(--blue); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { text-decoration: none; color: rgba(255,255,255,.4); font-size: .85rem; transition: color .2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: .8rem; }
+  .footer-copy a { color: var(--blue); text-decoration: none; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: #22C55E; color: white;
+    padding: 1rem 1.5rem; border-radius: 10px;
+    font-weight: 600; font-size: .9rem;
+    transform: translateY(100px); opacity: 0;
+    transition: .4s cubic-bezier(.34,1.56,.64,1);
+    z-index: 999;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .sobre-grid { grid-template-columns: 1fr; }
+    .sobre-visual { max-width: 280px; }
+    .contato-grid { grid-template-columns: 1fr; gap: 3rem; }
+    nav ul { display: none; }
+    .nav-toggle { display: block; }
+    .hero-stats { gap: 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .portfolio-header { flex-direction: column; align-items: flex-start; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">SA<span>.</span>web</a>
+  <ul>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato" class="nav-cta">Falar agora</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu" onclick="this.closest('nav').querySelector('ul').style.display = this.closest('nav').querySelector('ul').style.display === 'flex' ? 'none' : 'flex'; this.closest('nav').querySelector('ul').style.flexDirection = 'column'; this.closest('nav').querySelector('ul').style.position = 'absolute'; this.closest('nav').querySelector('ul').style.top = '100%'; this.closest('nav').querySelector('ul').style.left = '0'; this.closest('nav').querySelector('ul').style.right = '0'; this.closest('nav').querySelector('ul').style.background = 'var(--paper)'; this.closest('nav').querySelector('ul').style.padding = '1.5rem 5vw'; this.closest('nav').querySelector('ul').style.borderBottom = '1px solid var(--rule)';">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span> Agência de Sites em Palmas — TO</div>
+      <h1>Sites que<br><em>geram clientes,</em><br>não só visitas.</h1>
+      <p class="hero-sub">Criamos landing pages e sites institucionais rápidos, responsivos e focados em conversão — para negócios locais que querem crescer de verdade.</p>
+      <div class="btn-group">
+        <a href="#contato" class="btn-primary">Quero meu site →</a>
+        <a href="#portfolio" class="btn-ghost">Ver projetos</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Projetos entregues</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Responsivos</div>
+        </div>
+        <div>
+          <div class="stat-num">48h</div>
+          <div class="stat-label">Prazo médio</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="url-bar">sawebsolutions.com.br</div>
+        </div>
+        <div class="browser-content">
+          <div class="mock-hero-bg">
+            <div class="mock-logo-line"></div>
+            <div class="mock-h">Clínica Saúde Plena</div>
+            <div class="mock-p">Agende sua consulta online com facilidade e rapidez. Atendimento humanizado em Palmas.</div>
+            <span class="mock-btn">Agendar agora →</span>
+          </div>
+          <div class="mock-cards" style="margin-top:1rem">
+            <div class="mock-card"><div class="mock-card-line"></div><div class="mock-card-line w60"></div><div class="mock-card-line w40"></div></div>
+            <div class="mock-card"><div class="mock-card-line"></div><div class="mock-card-line w60"></div><div class="mock-card-line w40"></div></div>
+            <div class="mock-card"><div class="mock-card-line"></div><div class="mock-card-line w60"></div><div class="mock-card-line w40"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge">✓ Entregue em 48h<small>prazo garantido</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">O que fazemos</div>
+      <h2>Soluções digitais<br>para o seu negócio</h2>
+      <p class="section-sub">Cada projeto é desenvolvido do zero, com foco total em resultado para o seu segmento.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon">🚀</div>
+        <h3>Landing Page</h3>
+        <p>Página de alta conversão focada em um único objetivo: transformar visitantes em clientes. Ideal para campanhas, lançamentos e captação de leads.</p>
+        <div class="service-price">R$ 200 <small>/ projeto</small></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3>Site Institucional</h3>
+        <p>Presença digital completa com até 5 páginas: Home, Sobre, Serviços, Portfólio e Contato. SEO básico incluído para aparecer no Google.</p>
+        <div class="service-price">R$ 900 <small>/ projeto</small></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛠️</div>
+        <h3>Manutenção Mensal</h3>
+        <p>Atualizações de conteúdo, suporte técnico, hospedagem gerenciada e relatório mensal de acessos. Seu site sempre funcionando.</p>
+        <div class="service-price">R$ 250 <small>/ mês</small></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Site + Domínio + Email</h3>
+        <p>Pacote completo: site institucional, domínio .com.br por 1 ano, e-mail profissional (contato@suaempresa.com.br) e hospedagem inclusa.</p>
+        <div class="service-price">R$ 2.400 <small>/ projeto</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="portfolio-header reveal">
+      <div>
+        <div class="section-eyebrow">Portfólio</div>
+        <h2>Projetos recentes</h2>
+        <p class="section-sub">Cada site conta a história de um negócio real.</p>
+      </div>
+      <a href="#contato" class="btn-primary">Quero o meu →</a>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-thumb thumb-clinica">
+          <span class="project-tag">Saúde</span>
+          <h3>Clínica Saúde Plena</h3>
+        </div>
+        <div class="project-body">
+          <p>Landing page para clínica médica com agendamento online via WhatsApp, galeria de especialidades e depoimentos de pacientes. Resultado: +60% de consultas em 30 dias.</p>
+          <div class="project-meta">
+            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb thumb-academia">
+          <span class="project-tag">Fitness</span>
+          <h3>Academia FitLife</h3>
+        </div>
+        <div class="project-body">
+          <p>Site institucional com tabela de planos, galeria de modalidades, formulário de matricula e integração com Instagram. Visual moderno e mobile-first.</p>
+          <div class="project-meta">
+            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JS</span>
+          </div>
+          <div class="cta-container">
+               <a href="https://seusite.com" class="btn-link">
+                      Ver Projeto
+              </a>
+            </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb thumb-imobiliaria">
+          <span class="project-tag">Imobiliária</span>
+          <h3>Prime Imóveis</h3>
+        </div>
+        <div class="project-body">
+          <p>Landing page para captação de leads imobiliários com formulário de interesse, tour virtual em vídeo e WhatsApp flutuante. Alta conversão para campanhas de tráfego pago.</p>
+          <div class="project-meta">
+            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span>
+          </div>
+          <div class="cta-container">
+               <a href="https://seusite.com" class="btn-link">
+                      Ver Projeto
+              </a>
+            </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb thumb-restaurante">
+          <span class="project-tag">Gastronomia</span>
+          <h3>Cantina Del Borgo</h3>
+        </div>
+        <div class="project-body">
+          <p>Site para restaurante italiano com cardápio digital, galeria de fotos dos pratos, sistema de reserva via formulário e mapa de localização integrado.</p>
+          <div class="project-meta">
+            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JS</span>
+          </div>
+          <div class="cta-container">
+               <a href="https://seusite.com" class="btn-link">
+                      Ver Projeto
+              </a>
+            </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb thumb-advocacia">
+          <span class="project-tag">Jurídico</span>
+          <h3>Ferreira & Associados</h3>
+        </div>
+        <div class="project-body">
+          <p>Site institucional para escritório de advocacia com áreas de atuação, perfil dos sócios, artigos e consulta online. Design sóbrio que transmite autoridade e confiança.</p>
+          <div class="project-meta">
+            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span>
+          </div>
+          <div class="cta-container">
+               <a href="https://seusite.com" class="btn-link">
+                      Ver Projeto
+              </a>
+            </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-thumb thumb-barbearia">
+          <span class="project-tag">Beleza</span>
+          <h3>Barbearia Corte Certo</h3>
+        </div>
+        <div class="project-body">
+          <p>Landing page para barbearia com agendamento pelo WhatsApp, galeria de cortes, depoimentos de clientes e localização. Visual urban e masculino.</p>
+          <div class="project-meta">
+            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JS</span>
+          </div>
+          <div class="cta-container">
+               <a href="https://seusite.com" class="btn-link">
+                      Ver Projeto
+              </a>
+            </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-visual reveal">
+        <div class="avatar-bg">
+          <div class="avatar-initials">SA</div>
+        </div>
+        <div class="sobre-badge">
+          <div class="sobre-badge-title">Shandiel A.</div>
+          <div class="sobre-badge-sub">Desenvolvedor Web · Palmas, TO</div>
+          <div class="sobre-badge-dot">
+            <span class="live-dot"></span>
+            <span style="font-size:.72rem;color:#22C55E;font-weight:600">Disponível para projetos</span>
+          </div>
+        </div>
+      </div>
+      <div class="sobre-content reveal">
+        <div class="section-eyebrow">Quem está por trás</div>
+        <h2>Tecnologia pensada para o seu negócio</h2>
+        <p>Me chamo Shandiel, sou formado em Análise e Desenvolvimento de Sistemas e cresci vendo como pequenos negócios locais perdiam clientes por não terem presença digital. Foi aí que decidi unir minha formação técnica com essa necessidade real.</p>
+        <p>A SA Web Solutions nasceu com uma missão simples: criar sites que funcionam de verdade — rápidos, bonitos e que convertem. Cada projeto é desenvolvido com atenção aos detalhes do seu segmento, sem templates prontos e sem enrolação.</p>
+        <p>Já atuei com análise de sistemas e suporte técnico, o que me deu uma visão prática: não basta o site ser bonito, ele precisa ser fácil de manter, carregar rápido em qualquer celular e aparecer no Google.</p>
+        <div class="skills-row">
+          <span class="skill-pill">HTML5</span>
+          <span class="skill-pill">CSS3</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">Design Responsivo</span>
+          <span class="skill-pill">SEO Básico</span>
+          <span class="skill-pill">WhatsApp Integrado</span>
+          <span class="skill-pill">Google Analytics</span>
+        </div>
+        <a href="#contato" class="btn-primary">Vamos conversar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <div class="contato-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">Contato</div>
+        <h2>Pronto para ter seu site?</h2>
+        <p class="contato-desc">Me conte sobre o seu negócio. Em até 24h eu retorno com uma proposta personalizada — sem compromisso e sem enrolação.</p>
+        <div class="contact-channels">
+          <a href="https://wa.me/5563998124889" target="_blank" rel="noopener" class="channel">
+            <span class="channel-icon">💬</span>
+            <div>
+              <div class="channel-label">WhatsApp</div>
+              <div class="channel-value">(63) 9 98124-8889</div>
+            </div>
+          </a>
+          <a href="mailto:contato@sawebsolutions.com.br" class="channel">
+            <span class="channel-icon">📧</span>
+            <div>
+              <div class="channel-label">E-mail</div>
+              <div class="channel-value">shandielsantos@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://instagram.com/sawebsolutions" target="_blank" class="channel">
+            <span class="channel-icon">📸</span>
+            <div>
+              <div class="channel-label">Instagram</div>
+              <div class="channel-value">@sa_web_solutions</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <h3>Solicitar orçamento gratuito</h3>
+        <div class="form-group">
+          <label for="contact-name">Seu nome</label>
+          <input id="contact-name" type="text" placeholder="Como posso te chamar?">
+        </div>
+        <div class="form-group">
+          <label for="contact-phone">WhatsApp</label>
+          <input id="contact-phone" type="tel">
+        </div>
+        <div class="form-group">
+          <label for="contact-type">Tipo de site</label>
+          <select id="contact-type">
+            <option value="">Selecione...</option>
+            <option>Landing Page</option>
+            <option>Site Institucional</option>
+            <option>Pacote Completo</option>
+            <option>Manutenção Mensal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="contact-message">Sobre o seu negócio</label>
+          <textarea id="contact-message" placeholder="Me conta o que você faz e o que espera do site..."></textarea>
+        </div>
+        <button type="button" class="btn-submit" onclick="handleSubmit()">Enviar solicitação →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">SA<span>.</span>web Solutions</div>
+      <div style="font-size:.8rem;margin-top:.3rem">Palmas, Tocantins — Brasil</div>
+    </div>
+    <nav class="footer-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="footer-copy">
+      © 2025 SA Web Solutions · Feito com 💙 em Palmas
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/5563998124889?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20site" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.15-1.758-.867-2.03-.967-.273-.1-.472-.148-.672.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.075-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.496.099-.198.05-.372-.025-.521-.075-.148-.672-1.611-.921-2.207-.242-.579-.487-.5-.672-.51-.173-.01-.372-.01-.571-.01-.198 0-.52.075-.792.372s-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.693.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.414-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M20.52 3.48C18.322 1.283 15.26 0 12 0 5.373 0 0 5.373 0 12c0 2.117.554 4.182 1.605 6.005L0 24l6.297-1.627A11.937 11.937 0 0 0 12 24c6.627 0 12-5.373 12-12 0-3.26-1.283-6.322-3.48-8.52zM12 22.057c-1.942 0-3.833-.554-5.466-1.6l-.39-.231-3.743.966.999-3.652-.253-.375A9.84 9.84 0 0 1 2.1 12c0-5.432 4.416-9.848 9.9-9.848 2.645 0 5.132 1.03 6.994 2.893A9.822 9.822 0 0 1 22 12c0 5.432-4.416 9.848-9.9 9.848z"/>
+  </svg>
+</a>
+
+<!-- TOAST -->
+<div id="toast">✓ Solicitação enviada! Retorno em até 24h.</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Toast
+  function handleSubmit() {
+    const name = document.getElementById('contact-name').value.trim();
+    const phone = document.getElementById('contact-phone').value.trim();
+    const type = document.getElementById('contact-type').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
+    const whatsappNumber = '5563998124889';
+
+    if (!name || !phone || !message) {
+      alert('Por favor, preencha seu nome, WhatsApp e uma descrição do projeto.');
+      return;
+    }
+
+    const text = encodeURIComponent(
+      `Olá, gostaria de um orçamento.%0A` +
+      `Nome: ${name}%0A` +
+      `WhatsApp: ${phone}%0A` +
+      (type ? `Tipo de site: ${type}%0A` : '') +
+      `Mensagem: ${message}`
+    );
+
+    const url = `https://wa.me/${whatsappNumber}?text=${text}`;
+    window.open(url, '_blank');
+
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav ul a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--ink)' : '';
+    });
+  });
+</script>
+</body>
+</html>

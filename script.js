@@ -1,0 +1,1 @@
+document.querySelectorAll('.item').forEach(i=>i.addEventListener('mouseenter',()=>i.style.transform='scale(1.03)'));
